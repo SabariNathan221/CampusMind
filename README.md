@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CampusMind AI
 
 CampusMind AI is an extensible, multi-agent AI platform designed for educational institutions. It provides a centralized interface for managing campus information and working with specialized AI agents for departmental and administrative tasks.
@@ -186,3 +187,7 @@ Potential areas for extension include additional departmental agents, more integ
 ## Author
 
 Developed as an AI-powered campus management and departmental assistance project.
+=======
+# CampusMind
+Designed an extensible multi-agent AI platform for educational institutions, allowing administrators to  create and configure specialized AI agents for different departments without modifying application  source code. Agents handle departmental and administrative tasks using local LLM capabilities powered by Ollama.
+>>>>>>> 3975cb227b0f0f8367b29b137fce0d21a7e1eee9
