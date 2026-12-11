@@ -1,0 +1,130 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id          String   @id @default(cuid())
+  studentId   String   @unique
+  name        String
+  department  String
+  year        Int
+  gpa         Float
+  attendance  Float
+  email       String   @unique
+  phone       String
+  joinYear    Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  attendanceRecords AttendanceRecord[]
+
+  @@map("students")
+}
+
+model Faculty {
+  id            String   @id @default(cuid())
+  facultyId     String   @unique
+  name          String
+  department    String
+  designation   String
+  subjects      String   // JSON array of subjects
+  experience    Int
+  rating        Float
+  email         String   @unique
+  phone         String
+  qualification String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("faculty")
+}
+
+model Course {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  name          String
+  department    String
+  credits       Int
+  semester      Int
+  faculty       String
+  enrolled      Int      @default(0)
+  maxCapacity   Int
+  description   String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  attendanceRecords AttendanceRecord[]
+
+  @@map("courses")
+}
+
+model AttendanceRecord {
+  id           String   @id @default(cuid())
+  attendanceId String   @unique
+  studentId    String
+  studentName  String
+  courseName   String   // Renamed from 'course' to avoid conflict
+  courseCode   String
+  date         String
+  status       String
+  totalClasses Int
+  attended     Int
+  percentage   Float
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  student     Student @relation(fields: [studentId], references: [studentId], onDelete: Cascade)
+  course      Course  @relation(fields: [courseCode], references: [code], onDelete: Cascade)
+
+  @@map("attendance_records")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  logId       String   @unique
+  action      String
+  description String
+  agent       String
+  user        String
+  timestamp   String
+  type        String
+  iconName    String
+  createdAt   DateTime @default(now())
+
+  @@map("audit_logs")
+}
+
+model CustomAgent {
+  id          String   @id @default(cuid())
+  agentId     String   @unique
+  name        String
+  capabilities String  // JSON array
+  instructions String
+  iconName    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("custom_agents")
+}
+
+model CustomRecord {
+  id          String   @id @default(cuid())
+  recordId    String   @unique
+  operationId String
+  data        String   // JSON data
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("custom_records")
+}
